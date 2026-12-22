@@ -117,4 +117,12 @@
     <string name="encryption_passphrase_retrieval_failure_title">密码短语获取失败</string>
     <string name="encryption_passphrase_retrieval_manual_operations_failure_message">已启用“使用已存储的密码短语进行手动操作”，但密码短语获取失败。请保存一个密码短语并重试该操作。</string>
     <string name="encryption_passphrase_retrieval_failure_scheduled_operations_message">已启用计划操作的加密，但密码短语获取失败−− 计划导出终止</string>
+    <string name="app_name_debug">SMS 导入/导出（调试）</string>
+    <string name="no_read_restricted_messages_warning"><b>警告</b>：本应用当前访问“受限制的”信息，这可能阻止导出加密的 RCS 消息。更多信息见 README 的 “加密 RCS 消息”部分。</string>
+    <string name="pref_header_encryption">加密</string>
+    <string name="pref_header_scheduled_export">定时导出</string>
+    <string name="pref_header_export_options">导出选项</string>
+    <string name="pref_header_import_options">导入选项</string>
+    <string name="pref_header_debugging_options">调试选项</string>
+    <string name="pref_message_filtering_title">启用消息筛选</string>
 </resources>
