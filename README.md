@@ -322,7 +322,7 @@ SMS messages with multiple recipients are currently not handled entirely correct
 
 ## RCS Messages
 
-SMS Import / Export has no explicit support for [RCS](https://en.wikipedia.org/wiki/Rich_Communication_Services) messages, since Android does not expose public, documented APIs for querying and inserting such messages. Internally, however, Android apparently treats RCS messages as MMS messages, and SMS Import / Export has been reported to include RCS messages in its MMS exports. See [issue #291](https://github.com/tmo1/sms-ie/issues/291) for futher details.
+SMS Import / Export has no explicit support for [RCS](https://en.wikipedia.org/wiki/Rich_Communication_Services) messages, since Android does not expose public, documented APIs for querying and inserting such messages. Internally, however, Android apparently treats RCS messages as MMS messages, and SMS Import / Export has been reported to include RCS messages in its MMS exports. See [issue #291](https://github.com/tmo1/sms-ie/issues/291) for further details.
 
 ## Translations
 
