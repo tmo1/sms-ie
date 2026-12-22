@@ -22,7 +22,7 @@ SMS I/E itself stores stored passphrases in encrypted form, using a key stored i
 
 ## Standalone decryption
 
-A Python script for standalone decryption of SMS I/E encrypted files is available [here](tools/ssef-decrypt.py) and documented [here](tools/Tools.md#ssef-decryptpy); additionally, it is straightforward to write decryption code for any platform on which [libsodium](https://github.com/jedisct1/libsodium) is available using the implementataion details and file format specification documented below.
+A Python script for standalone decryption of SMS I/E encrypted files is available [here](tools/ssef-decrypt.py) and documented [here](tools/Tools.md#ssef-decryptpy); additionally, it is straightforward to write decryption code for any platform on which [libsodium](https://github.com/jedisct1/libsodium) is available using the implementation details and file format specification documented below.
 
 ## Internals
 
@@ -32,7 +32,7 @@ SMS I/E uses [libsodium's SecretStream API](https://doc.libsodium.org/doc/secret
 
 ### Key derivation via the libsodium implementation of the Argon2id algorithm
 
-The encryption / decryption key is derived from a user-supplied passphrase via the [libsodium implementation](https://libsodium.gitbook.io/doc/password_hashing#argon2) of the [Argon2id](https://en.wikipedia.org/wiki/Argon2) algorithm. For the Argon2id parameters, the app currently uses `memlimit == 65536` and `opslimit == 3` (the "SECOND RECOMMENDED option" of [RFC 9106](https://datatracker.ietf.org/doc/html/rfc9106#name-parameter-choice), for situations where "much less memory is available.") ([Libsodium does not expose the paralellism parameter](https://github.com/jedisct1/libsodium/issues/488).) The parameters used are subject to change, but any changes will not affect the decryption of previously encrypted files, since the app stores the parameters used for encryption in the file header and uses the stored parameters for decryption. A new Argon2id salt is randomly generated for each encryption operation.
+The encryption / decryption key is derived from a user-supplied passphrase via the [libsodium implementation](https://libsodium.gitbook.io/doc/password_hashing#argon2) of the [Argon2id](https://en.wikipedia.org/wiki/Argon2) algorithm. For the Argon2id parameters, the app currently uses `memlimit == 65536` and `opslimit == 3` (the "SECOND RECOMMENDED option" of [RFC 9106](https://datatracker.ietf.org/doc/html/rfc9106#name-parameter-choice), for situations where "much less memory is available.") ([Libsodium does not expose the parallelism parameter](https://github.com/jedisct1/libsodium/issues/488).) The parameters used are subject to change, but any changes will not affect the decryption of previously encrypted files, since the app stores the parameters used for encryption in the file header and uses the stored parameters for decryption. A new Argon2id salt is randomly generated for each encryption operation.
 
 ### File format
 
