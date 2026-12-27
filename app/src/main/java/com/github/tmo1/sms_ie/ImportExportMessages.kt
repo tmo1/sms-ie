@@ -588,13 +588,15 @@ suspend fun importMessages(
                             }
                         }/*Log.d(LOG_TAG, "All addresses: ${addresses.map { x -> x.getString(Telephony.Mms.Addr.ADDRESS) }
                                     .toList()}")*/
+                        // If every address is excluded (e.g., a message the user sent only to themselves), then
+                        // the excluded addresses are the conversation's only participants, so keep them.
                         val unexcludedAddresses = addresses.filter { address ->
                             excludedAddresses.none { excludedAddress ->
                                 comparePhoneNumbers(
                                     excludedAddress, address.getString(Telephony.Mms.Addr.ADDRESS)
                                 )
                             }
-                        }/* If we don't yet have a thread_id (i.e., the message has a new
+                        }.ifEmpty { addresses }/* If we don't yet have a thread_id (i.e., the message has a new
                                 thread_id that we haven't yet encountered and so isn't yet in
                                 threadIdMap), then we need to get a new thread_id and record the mapping
                                 between the old and new ones in threadIdMap*//*Log.d(LOG_TAG, "Unexcluded Addresses: ${addresses.map { x -> x.getString(Telephony.Mms.Addr.ADDRESS) }
@@ -604,16 +606,13 @@ suspend fun importMessages(
                                 "getThreadId: NO receipients specified -- NOT creating thread" (sic)
                                 and then throw an exception:
                                 "java.lang.IllegalArgumentException: Unable to find or allocate a thread ID."
-                                So if an MMS message has no associated recipient addresses, we add a dummy one here.
+                                So if an MMS message has no associated addresses, we use a dummy one here.
                                 See: https://github.com/tmo1/sms-ie/issues/150
                                 */
-                            if (addresses.isEmpty()) {
-                                addresses.add(JSONObject())
-                            }
                             val newThreadId = Telephony.Threads.getOrCreateThreadId(
                                 appContext,
                                 unexcludedAddresses.map { x -> x.getString(Telephony.Mms.Addr.ADDRESS) }
-                                    .toSet())
+                                    .ifEmpty { listOf("null") }.toSet())
                             messageMetadata.put("thread_id", newThreadId)
                             if (oldThreadId != "") threadIdMap[oldThreadId] = newThreadId.toString()
                         }
