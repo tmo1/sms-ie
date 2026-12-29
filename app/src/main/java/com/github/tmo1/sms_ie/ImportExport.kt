@@ -115,16 +115,16 @@ fun lookupDisplayName(
 ): String? {
 //        look up display name by phone number
     if (address == null || address == "") return null
-    if (displayNames[address] != null) return displayNames[address]
+    if (address in displayNames) return displayNames[address]
     val displayName: String?
     val uri = Uri.withAppendedPath(
         ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(address)
     )
     val nameCursor = appContext.contentResolver.query(
         uri, arrayOf(ContactsContract.PhoneLookup.DISPLAY_NAME), null, null, null
-    )
+    ) ?: return null
     nameCursor.use {
-        displayName = if (it != null && it.moveToFirst()) it.getString(
+        displayName = if (it.moveToFirst()) it.getString(
             it.getColumnIndexOrThrow(
                 ContactsContract.PhoneLookup.DISPLAY_NAME
             )
