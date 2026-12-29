@@ -293,7 +293,9 @@ fun deleteOldExports(
             }
         }
         if (prefs.getBoolean("remove_datestamps_from_filenames", false)) {
-            newExport?.renameTo("$prefix.$extension")
+            val newExtension =
+                if (newFilename.endsWith(".$encryptedFileExtension")) encryptedFileExtension else extension
+            newExport?.renameTo("$prefix.$newExtension")
         }
         Log.i(LOG_TAG, "$total exports deleted")
     }
