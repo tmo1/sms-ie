@@ -37,9 +37,9 @@
     <string name="sms_export_progress">%1$d von %2$d SMS exportiert</string>
     <string name="mms_export_progress">%1$d von %2$d MMS exportiert</string>
     <string name="message_import_progress">%1$d SMS und %2$d MMS importiert</string>
-    <string name="export_messages_results">%1$d SMS und %2$d MMS exportiert.\nZeitaufwand: %3$s</string>
+    <string name="export_messages_results">%1$d SMS und %2$d MMS exportiert\nZeitaufwand: %3$s</string>
     <string name="import_messages_results">%1$d SMS und %2$d MMS importiert.\nZeitaufwand: %3$s</string>
-    <string name="export_call_log_results">%1$d Anruf(e) exportiert.\nZeitaufwand: %2$s</string>
+    <string name="export_call_log_results">%1$d Anruf(e) exportiert\nZeitaufwand: %2$s</string>
     <string name="import_call_log_results">%1$d Anruf(e) importiert.\nZeitaufwand: %2$s</string>
     <string name="call_logs_permissions_required">Das Exportieren der Anrufliste erfordert die Berichtigungen zum Lesen der Anrufliste und Kontakte.</string>
     <string name="call_logs_read_write_permissions_required">Der Import von Anruflisten erfordert die Berechtigung zum Lesen und Schreiben von Anruflisten.</string>
@@ -71,7 +71,7 @@
     <string name="copying_mms_binary_data">MMS-Binärdaten werden kopiert …</string>
     <string name="importing_messages">Mitteilungen werden importiert …</string>
     <string name="default_sms_app_dialog_title">Standard-SMS-App</string>
-    <string name="become_default_sms_app_warning">SMS Import / Export muss die Standard-SMS-App sein, um Nachrichten zu importieren oder zu löschen oder gesperrte Nummern zu importieren oder zu exportieren.. Bitte lies die README und vergewissere dich, dass du die Auswirkungen dieses Vorgangs verstehst, bevor du fortfährst.</string>
+    <string name="become_default_sms_app_warning">SMS Import / Export muss die Standard-SMS-App sein, um Nachrichten zu importieren oder zu löschen oder gesperrte Nummern zu importieren oder zu exportieren. Bitte lies die README und vergewissere dich, dass du die Auswirkungen dieses Vorgangs verstehst, bevor du fortfährst.</string>
     <string name="okay">OK</string>
     <string name="default_sms_app_warning"><b>Warnung</b>: Diese App ist derzeit die Standard-SMS-App, was bedeutet, dass alle eingehenden SMS- oder MMS-Nachrichten verloren gehen! Um dies zu vermeiden, stelle eine passende Standard-SMS-App ein.</string>
     <string name="scheduled_export_executing">Geplanter Export wird ausgeführt</string>
