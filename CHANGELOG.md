@@ -8,6 +8,10 @@ This project attempts to adhere to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased]
 
+### Fixed
+
+ - Fix "Unable to find or allocate a thread ID" error when importing MMS messages all of whose addresses are excluded from thread reconstruction (e.g., messages sent only to oneself), or that have no addresses at all ([Issue #386](https://github.com/tmo1/sms-ie/issues/386))
+
 ## [2.13.0] - 2026-11-13
 
 ### Changed
